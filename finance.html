@@ -3,318 +3,335 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>THARSARV ONE | Finance Management</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>THARSARV ONE | Finance</title>
 <style>
-:root {
-  --navy:#101d32;
-  --panel:#192941;
-  --gold:#d3ae64;
-  --bg:#0c1627;
-  --white:#f4f5f7;
-  --muted:#9aa8ba;
-  --green:#54c69a;
-  --red:#f07878;
-}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--white);
-font-family:Arial,sans-serif}
-header{background:var(--navy);padding:20px 28px;
-border-bottom:1px solid #35445b;display:flex;
-justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
-.brand{font-size:23px;font-weight:bold;letter-spacing:2px;color:var(--gold)}
-.brand small{display:block;font-size:10px;color:var(--muted);letter-spacing:3px;margin-top:5px}
-header a{color:var(--gold);text-decoration:none}
-.layout{display:flex;min-height:calc(100vh - 75px)}
-nav{width:215px;background:var(--navy);padding:22px 12px}
-nav button{display:block;width:100%;text-align:left;padding:13px;
-margin:5px 0;border:0;border-radius:7px;background:transparent;
-color:var(--white);cursor:pointer;font-size:14px}
-nav button.active,nav button:hover{background:#293b55;color:var(--gold)}
-main{padding:28px;width:100%;max-width:1400px;margin:auto}
-h1{font-size:25px;margin:0 0 7px}
-.subtitle{color:var(--muted);font-size:13px;margin-bottom:25px}
-.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.card{background:var(--panel);border:1px solid #2d4059;
-padding:20px;border-radius:10px}
-.card label{color:var(--muted);font-size:12px}
-.amount{font-size:24px;font-weight:bold;margin-top:12px;overflow-wrap:anywhere}
-.gold{color:var(--gold)}
-.green{color:var(--green)}
-.red{color:var(--red)}
-.section{background:var(--panel);padding:20px;
-border:1px solid #2d4059;border-radius:10px;margin-top:20px}
-.section h2{font-size:17px;margin:0 0 17px}
-.formgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-input,select{width:100%;padding:12px;border:1px solid #43536a;
-border-radius:6px;background:#101d32;color:white;margin-top:7px}
-.field label{font-size:12px;color:var(--muted)}
-.action{background:var(--gold);color:#101d32;border:0;
-padding:12px 20px;border-radius:6px;font-weight:bold;
-cursor:pointer;margin-top:15px}
-.secondary{background:#30425b;color:white;border:0;
-padding:9px 13px;border-radius:5px;cursor:pointer}
-table{width:100%;border-collapse:collapse;font-size:13px}
-th,td{padding:13px 9px;text-align:left;border-bottom:1px solid #35445b}
-th{color:var(--gold);font-weight:normal}
-.scroll{overflow-x:auto}
-.page{display:none}
-.page.active{display:block}
-.empty{text-align:center;color:var(--muted);padding:25px}
-.delete{background:#59313a;color:white;border:0;padding:6px 9px;border-radius:4px;cursor:pointer}
-.note{font-size:12px;color:var(--muted);margin-top:14px;line-height:1.6}
-@media(max-width:850px){
- .layout{display:block}
- nav{width:100%;display:flex;overflow-x:auto;padding:8px}
- nav button{min-width:115px;text-align:center;font-size:12px}
- main{padding:15px}
- .cards{grid-template-columns:repeat(2,1fr)}
- .formgrid{grid-template-columns:1fr}
-}
-@media(max-width:420px){.cards{grid-template-columns:1fr}}
+body{margin:0;background:#f1f3f8;color:#17233d;font-family:Arial}
+header{background:#101e38;color:#e8c778;padding:22px}
+header h1{margin:0}
+header p{color:white;font-size:12px}
+main{max-width:1100px;margin:auto;padding:18px}
+h2{font-size:19px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.card{background:white;padding:17px;border-radius:10px}
+.card small{color:#697586}
+.value{font-size:23px;font-weight:bold;margin-top:10px}
+.gold{color:#ae842e}
+.green{color:#16834a}
+.red{color:#c43e3e}
+.panel{background:white;padding:18px;border-radius:10px;margin-top:18px}
+input,select,button{width:100%;padding:12px;margin:7px 0;border:1px solid #ccd2dc;border-radius:6px}
+button{background:#142847;color:white;cursor:pointer;font-weight:bold}
+button.secondary{background:#ae842e}
+.tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:15px 0}
+table{width:100%;border-collapse:collapse;font-size:12px}
+td,th{padding:10px;border-bottom:1px solid #eee;text-align:left}
+.wrap{overflow-x:auto}
+.division{display:flex;justify-content:space-between;padding:12px;border-bottom:1px solid #eee}
+footer{text-align:center;padding:25px;color:#777;font-size:12px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(4,1fr)}.tabs{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
 <body>
 
 <header>
-  <div class="brand">THARSARV ONE
-    <small>GLOBAL BUSINESS MANAGEMENT</small>
-  </div>
-  <div class="gold">FINANCE V3</div>
+<h1>THARSARV ONE</h1>
+<p>GROUP FINANCE CONTROL CENTRE</p>
 </header>
 
-<div class="layout">
-<nav>
-<button class="active" onclick="showPage('dashboard',this)">Overview</button>
-<button onclick="showPage('transactions',this)">Transactions</button>
-<button onclick="showPage('accounts',this)">Bank & Cash</button>
-<button onclick="showPage('debts',this)">Loans & Debt</button>
-<button onclick="showPage('reports',this)">Reports</button>
-</nav>
-
 <main>
-<section id="dashboard" class="page active">
-<h1>Financial Overview</h1>
-<div class="subtitle">THARSARV GROUP – Consolidated Finance</div>
-<div class="cards">
-<div class="card"><label>Total Bank & Cash</label><div class="amount gold" id="balance">₹0</div></div>
-<div class="card"><label>Total Income</label><div class="amount green" id="income">₹0</div></div>
-<div class="card"><label>Total Expenses</label><div class="amount red" id="expenses">₹0</div></div>
-<div class="card"><label>Outstanding Debt</label><div class="amount" id="debt">₹0</div></div>
-</div>
-<div class="section">
-<h2>Recent Transactions</h2>
-<div class="scroll">
-<table>
-<thead><tr><th>Date</th><th>Description</th><th>Division</th><th>Type</th><th>Amount</th></tr></thead>
-<tbody id="recent"></tbody>
-</table>
-</div>
-</div>
-<div class="section">
-<h2>Six Division Overview</h2>
-<div class="scroll">
-<table>
-<thead><tr><th>Division</th><th>Income</th><th>Expenses</th><th>Net</th></tr></thead>
-<tbody id="divisions"></tbody>
-</table>
-</div>
-</div>
-</section>
+<h2>Financial Overview</h2>
 
-<section id="transactions" class="page">
-<h1>Daily Transactions</h1>
-<div class="subtitle">Record all business income and expenses</div>
-<div class="section">
-<h2>Add Transaction</h2>
-<form id="transactionForm">
-<div class="formgrid">
-<div class="field"><label>Date</label><input type="date" id="date" required></div>
-<div class="field"><label>Description</label><input id="description" placeholder="Enter details" required></div>
-<div class="field"><label>Amount (₹)</label><input type="number" id="amount" min="0.01" step="0.01" required></div>
-<div class="field"><label>Transaction Type</label>
-<select id="type"><option value="income">Income</option><option value="expense">Expense</option></select></div>
-<div class="field"><label>Division</label>
+<div class="grid">
+<div class="card"><small>Total Group Income</small>
+<div class="value green" id="income">₹0</div></div>
+<div class="card"><small>Total Group Expenses</small>
+<div class="value red" id="expenses">₹0</div></div>
+<div class="card"><small>Net Cash Flow</small>
+<div class="value gold" id="net">₹0</div></div>
+<div class="card"><small>Total Transactions</small>
+<div class="value" id="count">0</div></div>
+</div>
+
+<div class="panel">
+<h2>Business Division Performance</h2>
+<div id="divisions"></div>
+</div>
+
+<div class="tabs">
+<button onclick="showTab('entry')">Add Transaction</button>
+<button onclick="showTab('records')">Transaction History</button>
+<button onclick="showTab('debt')">Debt & EMI</button>
+</div>
+
+<section id="entry" class="panel">
+<h2>Record Income / Expense</h2>
+<form id="form">
+<label>Date</label>
+<input type="date" id="date" required>
+
+<label>Transaction Type</label>
+<select id="type">
+<option>Income</option>
+<option>Expense</option>
+</select>
+
+<label>Business Division</label>
 <select id="division">
-<option>Accounting & Tax</option><option>Energy</option>
-<option>Real Estate</option><option>Agriculture</option>
-<option>Investments</option><option>Technology</option>
-<option>Group / Common</option>
-</select></div>
-<div class="field"><label>Account</label><select id="account"></select></div>
-</div>
-<button class="action" type="submit">Save Transaction</button>
+<option>Accounting & Tax</option>
+<option>Energy</option>
+<option>Real Estate</option>
+<option>Agriculture</option>
+<option>Investments</option>
+<option>Technology</option>
+<option>Personal</option>
+</select>
+
+<label>Bank / Cash Account</label>
+<select id="account">
+<option>Cash</option>
+<option>Bank Account 1</option>
+<option>Bank Account 2</option>
+<option>Other</option>
+</select>
+
+<label>Description</label>
+<input id="description" required placeholder="Transaction details">
+
+<label>Amount (₹)</label>
+<input type="number" id="amount" min="0.01"
+step="0.01" required placeholder="Enter amount">
+
+<button type="submit">Save Transaction</button>
 </form>
-</div>
-<div class="section">
+</section>
+
+<section id="records" class="panel" hidden>
 <h2>Transaction History</h2>
-<div class="scroll">
-<table><thead><tr><th>Date</th><th>Description</th><th>Division</th><th>Type</th><th>Amount</th><th>Action</th></tr></thead>
-<tbody id="history"></tbody></table>
-</div>
-</div>
-</section>
-
-<section id="accounts" class="page">
-<h1>Bank & Cash Management</h1>
-<div class="subtitle">Manage multiple bank accounts and cash balances</div>
-<div class="section">
-<h2>Add Account</h2>
-<form id="accountForm">
-<div class="formgrid">
-<div class="field"><label>Account Name</label><input id="accountName" placeholder="e.g. Business Bank" required></div>
-<div class="field"><label>Opening Balance (₹)</label><input id="opening" type="number" step="0.01" min="0" value="0" required></div>
-<div class="field"><label>Account Type</label>
-<select id="accountType"><option>Bank</option><option>Cash</option></select></div>
-</div>
-<button class="action">Add Account</button>
-</form>
-</div>
-<div class="section">
-<h2>Account Balances</h2>
-<div class="scroll">
-<table><thead><tr><th>Account</th><th>Type</th><th>Opening</th><th>Current Balance</th></tr></thead>
-<tbody id="accountList"></tbody></table>
-</div>
+<label>Filter by Division</label>
+<select id="filter" onchange="renderRecords()">
+<option value="All">All Divisions</option>
+<option>Accounting & Tax</option>
+<option>Energy</option>
+<option>Real Estate</option>
+<option>Agriculture</option>
+<option>Investments</option>
+<option>Technology</option>
+<option>Personal</option>
+</select>
+<div class="wrap">
+<table>
+<thead><tr><th>Date</th><th>Division</th>
+<th>Type</th><th>Details</th><th>Amount</th><th>Action</th></tr></thead>
+<tbody id="rows"></tbody>
+</table>
 </div>
 </section>
 
-<section id="debts" class="page">
-<h1>Loans & Debt Management</h1>
-<div class="subtitle">Track outstanding obligations and monthly EMIs</div>
-<div class="cards">
-<div class="card"><label>Total Outstanding Debt</label><div class="amount gold" id="debtTotal">₹0</div></div>
-<div class="card"><label>Monthly EMI / Interest</label><div class="amount" id="emiTotal">₹0</div></div>
-</div>
-<div class="section">
-<h2>Add Loan / Debt</h2>
+<section id="debt" class="panel" hidden>
+<h2>Debt & EMI Tracker</h2>
+<p>Record outstanding obligations separately from daily expenses.</p>
 <form id="debtForm">
-<div class="formgrid">
-<div class="field"><label>Creditor / Bank</label><input id="creditor" required></div>
-<div class="field"><label>Outstanding Amount (₹)</label><input id="loanAmount" type="number" min="0" step="0.01" required></div>
-<div class="field"><label>Monthly EMI / Interest (₹)</label><input id="emi" type="number" min="0" step="0.01" value="0" required></div>
-</div>
-<button class="action">Save Debt</button>
+<label>Creditor / Loan Name</label>
+<input id="creditor" required placeholder="Enter creditor name">
+<label>Outstanding Principal (₹)</label>
+<input id="principal" type="number" min="0.01" step="0.01" required>
+<label>Monthly EMI / Interest (₹)</label>
+<input id="emi" type="number" min="0" step="0.01" required>
+<label>Due Date</label>
+<input id="due" type="date" required>
+<button type="submit">Add Debt Record</button>
 </form>
-</div>
-<div class="section">
-<h2>Debt Register</h2>
-<div class="scroll">
-<table><thead><tr><th>Creditor</th><th>Outstanding</th><th>Monthly EMI / Interest</th><th>Action</th></tr></thead>
-<tbody id="debtList"></tbody></table>
-</div>
-</div>
+<h2>Outstanding Debt Summary</h2>
+<div class="value red" id="debtTotal">₹0</div>
+<div id="debtRows"></div>
 </section>
 
-<section id="reports" class="page">
-<h1>Financial Reports</h1>
-<div class="subtitle">Summary of recorded transactions</div>
-<div class="section">
-<h2>Monthly Report</h2>
-<div class="field"><label>Select Month</label><input type="month" id="reportMonth"></div>
-<div class="cards" style="margin-top:20px">
-<div class="card"><label>Income</label><div class="amount green" id="reportIncome">₹0</div></div>
-<div class="card"><label>Expenses</label><div class="amount red" id="reportExpense">₹0</div></div>
-<div class="card"><label>Net Cash Flow</label><div class="amount gold" id="reportNet">₹0</div></div>
+<div class="panel">
+<h2>Data Management</h2>
+<button class="secondary" onclick="exportCSV()">Download Transactions CSV</button>
+<button onclick="exportBackup()">Download Data Backup</button>
+<p style="font-size:12px;color:#777">
+Data is stored in this browser. Export backups regularly.
+</p>
 </div>
-<button class="action" onclick="downloadCSV()">Download Transactions CSV</button>
-</div>
-</section>
 </main>
-</div>
+
+<footer>
+THARSARV ONE | FINANCE MANAGEMENT V2.0<br>
+One Group. One Platform. Complete Financial Control.
+</footer>
 
 <script>
-const KEY='tharsarv_finance_v3';
-let data;
-try {
- data=JSON.parse(localStorage.getItem(KEY)) || {accounts:[],transactions:[],debts:[]};
-} catch(e) {
- data={accounts:[],transactions:[],debts:[]};
+const divisions=[
+"Accounting & Tax","Energy","Real Estate",
+"Agriculture","Investments","Technology","Personal"
+];
+
+let transactions=JSON.parse(
+localStorage.getItem("tharsarv_finance")||"[]"
+);
+let debts=JSON.parse(
+localStorage.getItem("tharsarv_debts")||"[]"
+);
+
+const el=id=>document.getElementById(id);
+const money=n=>"₹"+Number(n).toLocaleString("en-IN",
+{minimumFractionDigits:2,maximumFractionDigits:2});
+
+el("date").value=new Date().toLocaleDateString("en-CA");
+
+function save(){
+localStorage.setItem("tharsarv_finance",JSON.stringify(transactions));
+localStorage.setItem("tharsarv_debts",JSON.stringify(debts));
 }
-const $=id=>document.getElementById(id);
-const money=n=>'₹'+Number(n||0).toLocaleString('en-IN',{maximumFractionDigits:2});
-function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
-function showPage(id,button){
- document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
- $(id).classList.add('active');
- document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
- button.classList.add('active');render();
+
+function showTab(id){
+["entry","records","debt"].forEach(x=>el(x).hidden=x!==id);
+if(id==="records")renderRecords();
+if(id==="debt")renderDebts();
 }
-function accountBalance(a){
- return Number(a.opening)+data.transactions
- .filter(t=>t.account===a.id)
- .reduce((s,t)=>s+(t.type==='income'?1:-1)*Number(t.amount),0);
-}
+
 function render(){
- const income=data.transactions.filter(t=>t.type==='income').reduce((s,t)=>s+Number(t.amount),0);
- const expenses=data.transactions.filter(t=>t.type==='expense').reduce((s,t)=>s+Number(t.amount),0);
- const balance=data.accounts.reduce((s,a)=>s+accountBalance(a),0);
- const debt=data.debts.reduce((s,d)=>s+Number(d.amount),0);
- $('balance').textContent=money(balance);
- $('income').textContent=money(income);
- $('expenses').textContent=money(expenses);
- $('debt').textContent=money(debt);
- $('debtTotal').textContent=money(debt);
- $('emiTotal').textContent=money(data.debts.reduce((s,d)=>s+Number(d.emi),0));
-
- $('account').innerHTML=data.accounts.map(a=>`<option value="${a.id}">${escapeHTML(a.name)}</option>`).join('');
- $('accountList').innerHTML=data.accounts.map(a=>`<tr><td>${escapeHTML(a.name)}</td><td>${a.type}</td><td>${money(a.opening)}</td><td>${money(accountBalance(a))}</td></tr>`).join('')||'<tr><td colspan="4" class="empty">Add your first bank or cash account.</td></tr>';
-
- const rows=data.transactions.slice().reverse();
- $('history').innerHTML=rows.map(t=>`<tr><td>${t.date}</td><td>${escapeHTML(t.description)}</td><td>${escapeHTML(t.division)}</td><td class="${t.type==='income'?'green':'red'}">${t.type}</td><td>${money(t.amount)}</td><td><button class="delete" onclick="removeTransaction('${t.id}')">Delete</button></td></tr>`).join('')||'<tr><td colspan="6" class="empty">No transactions recorded.</td></tr>';
- $('recent').innerHTML=rows.slice(0,5).map(t=>`<tr><td>${t.date}</td><td>${escapeHTML(t.description)}</td><td>${escapeHTML(t.division)}</td><td>${t.type}</td><td>${money(t.amount)}</td></tr>`).join('')||'<tr><td colspan="5" class="empty">No transactions yet.</td></tr>';
-
- const divisions=['Accounting & Tax','Energy','Real Estate','Agriculture','Investments','Technology'];
- $('divisions').innerHTML=divisions.map(d=>{
- const inc=data.transactions.filter(t=>t.division===d&&t.type==='income').reduce((s,t)=>s+Number(t.amount),0);
- const exp=data.transactions.filter(t=>t.division===d&&t.type==='expense').reduce((s,t)=>s+Number(t.amount),0);
- return `<tr><td>${d}</td><td class="green">${money(inc)}</td><td class="red">${money(exp)}</td><td>${money(inc-exp)}</td></tr>`;
- }).join('');
-
- $('debtList').innerHTML=data.debts.map(d=>`<tr><td>${escapeHTML(d.creditor)}</td><td>${money(d.amount)}</td><td>${money(d.emi)}</td><td><button class="delete" onclick="removeDebt('${d.id}')">Delete</button></td></tr>`).join('')||'<tr><td colspan="4" class="empty">No debts recorded.</td></tr>';
- report();
-}
-function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function removeTransaction(id){if(confirm('Delete this transaction?')){data.transactions=data.transactions.filter(t=>t.id!==id);save()}}
-function removeDebt(id){if(confirm('Delete this debt record?')){data.debts=data.debts.filter(d=>d.id!==id);save()}}
-$('transactionForm').addEventListener('submit',e=>{
- e.preventDefault();
- if(!data.accounts.length){alert('Please add a bank or cash account first.');showPage('accounts',document.querySelectorAll('nav button')[2]);return}
- data.transactions.push({id:crypto.randomUUID(),date:$('date').value,description:$('description').value,amount:Number($('amount').value),type:$('type').value,division:$('division').value,account:$('account').value});
- save();e.target.reset();$('date').value=new Date().toISOString().slice(0,10);
- alert('Transaction saved successfully.');
+let income=0,expenses=0;
+transactions.forEach(t=>{
+if(t.type==="Income")income+=Number(t.amount);
+else expenses+=Number(t.amount);
 });
-$('accountForm').addEventListener('submit',e=>{
- e.preventDefault();
- data.accounts.push({id:crypto.randomUUID(),name:$('accountName').value,opening:Number($('opening').value),type:$('accountType').value});
- save();e.target.reset();alert('Account added.');
+el("income").textContent=money(income);
+el("expenses").textContent=money(expenses);
+el("net").textContent=money(income-expenses);
+el("count").textContent=transactions.length;
+
+el("divisions").innerHTML="";
+divisions.forEach(d=>{
+let ins=0,outs=0;
+transactions.filter(t=>t.division===d).forEach(t=>{
+if(t.type==="Income")ins+=Number(t.amount);
+else outs+=Number(t.amount);
 });
-$('debtForm').addEventListener('submit',e=>{
- e.preventDefault();
- data.debts.push({id:crypto.randomUUID(),creditor:$('creditor').value,amount:Number($('loanAmount').value),emi:Number($('emi').value)});
- save();e.target.reset();alert('Debt record saved.');
+let div=document.createElement("div");
+div.className="division";
+let name=document.createElement("span");
+name.textContent=d;
+let amount=document.createElement("strong");
+amount.textContent=money(ins-outs);
+amount.style.color=ins-outs>=0?"#16834a":"#c43e3e";
+div.append(name,amount);
+el("divisions").appendChild(div);
 });
-function report(){
- const m=$('reportMonth').value;
- const tx=data.transactions.filter(t=>t.date.startsWith(m));
- const inc=tx.filter(t=>t.type==='income').reduce((s,t)=>s+Number(t.amount),0);
- const exp=tx.filter(t=>t.type==='expense').reduce((s,t)=>s+Number(t.amount),0);
- $('reportIncome').textContent=money(inc);
- $('reportExpense').textContent=money(exp);
- $('reportNet').textContent=money(inc-exp);
 }
-$('reportMonth').addEventListener('change',report);
-function downloadCSV(){
- const rows=[['Date','Description','Division','Type','Amount','Account'],
- ...data.transactions.map(t=>[t.date,t.description,t.division,t.type,t.amount,data.accounts.find(a=>a.id===t.account)?.name||''])];
- const csv=rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');
- const a=document.createElement('a');
- a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));
- a.download='tharsarv-finance-report.csv';a.click();URL.revokeObjectURL(a.href);
+
+function renderRecords(){
+el("rows").innerHTML="";
+let filter=el("filter").value;
+transactions.forEach((t,i)=>{
+if(filter!=="All"&&t.division!==filter)return;
+let tr=document.createElement("tr");
+[t.date,t.division,t.type,t.description,money(t.amount)]
+.forEach(v=>{
+let td=document.createElement("td");
+td.textContent=v;
+tr.appendChild(td);
+});
+let td=document.createElement("td");
+let btn=document.createElement("button");
+btn.textContent="Delete";
+btn.style.background="#a62c2c";
+btn.onclick=()=>{
+if(confirm("Delete this transaction?")){
+transactions.splice(i,1);
+save();render();renderRecords();
 }
-$('date').value=new Date().toISOString().slice(0,10);
-$('reportMonth').value=new Date().toISOString().slice(0,7);
+};
+td.appendChild(btn);tr.appendChild(td);
+el("rows").appendChild(tr);
+});
+}
+
+el("form").onsubmit=e=>{
+e.preventDefault();
+let amount=Number(el("amount").value);
+if(!Number.isFinite(amount)||amount<=0)return;
+transactions.push({
+date:el("date").value,
+type:el("type").value,
+division:el("division").value,
+account:el("account").value,
+description:el("description").value,
+amount
+});
+save();render();e.target.reset();
+el("date").value=new Date().toLocaleDateString("en-CA");
+alert("Transaction saved!");
+};
+
+el("debtForm").onsubmit=e=>{
+e.preventDefault();
+debts.push({
+creditor:el("creditor").value,
+principal:Number(el("principal").value),
+emi:Number(el("emi").value),
+due:el("due").value
+});
+save();renderDebts();e.target.reset();
+alert("Debt record saved!");
+};
+
+function renderDebts(){
+el("debtTotal").textContent=money(
+debts.reduce((s,d)=>s+d.principal,0)
+);
+el("debtRows").innerHTML="";
+debts.forEach((d,i)=>{
+let div=document.createElement("div");
+div.className="division";
+let info=document.createElement("span");
+info.textContent=d.creditor+" | Due: "+d.due+
+" | EMI: "+money(d.emi);
+let amount=document.createElement("strong");
+amount.textContent=money(d.principal);
+let btn=document.createElement("button");
+btn.textContent="Delete";
+btn.style.width="auto";
+btn.style.background="#a62c2c";
+btn.onclick=()=>{
+if(confirm("Delete debt record?")){
+debts.splice(i,1);save();renderDebts();
+}
+};
+div.append(info,amount,btn);
+el("debtRows").appendChild(div);
+});
+}
+
+function download(name,data,type){
+let blob=new Blob([data],{type});
+let url=URL.createObjectURL(blob);
+let a=document.createElement("a");
+a.href=url;a.download=name;a.click();
+URL.revokeObjectURL(url);
+}
+
+function exportCSV(){
+let rows=[["Date","Type","Division","Account","Description","Amount"],
+...transactions.map(t=>[
+t.date,t.type,t.division,t.account,t.description,t.amount
+])];
+let csv=rows.map(r=>r.map(v=>
+'"'+String(v).replace(/"/g,'""')+'"').join(",")).join("\n");
+download("tharsarv-finance.csv","\uFEFF"+csv,"text/csv");
+}
+
+function exportBackup(){
+download("tharsarv-backup.json",
+JSON.stringify({transactions,debts},null,2),
+"application/json");
+}
+
 render();
+renderDebts();
 </script>
 </body>
 </html>
