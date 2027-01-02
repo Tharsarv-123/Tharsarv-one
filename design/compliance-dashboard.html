@@ -1,0 +1,251 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>THARSARV ONE | Global Compliance</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#f3f5f9;
+ color:#17233b;
+}
+.sidebar{
+ position:fixed;left:0;top:0;bottom:0;
+ width:245px;background:#101d36;
+ color:white;padding:25px 18px;
+}
+.logo{font-size:25px;font-weight:bold;color:#d6b45c}
+.sublogo{font-size:11px;color:#aebbd0;letter-spacing:2px}
+.menu{margin-top:38px}
+.menu a{
+ display:block;color:#cbd5e5;
+ text-decoration:none;padding:14px 12px;
+ margin:5px 0;border-radius:7px;
+}
+.menu a:hover,.menu a.active{
+ background:#263957;color:#e2c16b;
+}
+.main{margin-left:245px;padding:30px}
+.header{
+ display:flex;justify-content:space-between;
+ align-items:center;margin-bottom:28px;
+}
+.header h1{margin:0;font-size:27px}
+.gold{color:#b79543}
+.subtitle{color:#718096;margin-top:7px}
+.card-grid{
+ display:grid;grid-template-columns:repeat(4,1fr);
+ gap:18px;margin-bottom:25px;
+}
+.card{
+ background:white;padding:22px;border-radius:10px;
+ box-shadow:0 3px 12px #15233b0c;
+ border-top:3px solid #c7a44e;
+}
+.card small{color:#718096}
+.number{font-size:29px;font-weight:bold;margin-top:12px}
+.panel{
+ background:white;padding:24px;border-radius:10px;
+ margin-bottom:22px;
+ box-shadow:0 3px 12px #15233b0c;
+}
+.panel h2{margin-top:0;font-size:19px}
+table{width:100%;border-collapse:collapse}
+th,td{
+ text-align:left;padding:14px 10px;
+ border-bottom:1px solid #e8edf3;font-size:13px;
+}
+th{background:#f5f7fa;color:#536176}
+.status{
+ padding:5px 10px;border-radius:20px;
+ font-size:11px;font-weight:bold;
+}
+.pending{background:#fff0d5;color:#9a6500}
+.completed{background:#dff5e9;color:#18764c}
+.overdue{background:#ffe3e3;color:#b42318}
+button{
+ background:#b79543;color:#101d36;
+ border:0;border-radius:6px;padding:11px 17px;
+ font-weight:bold;cursor:pointer;
+}
+input,select{
+ padding:11px;border:1px solid #d9e0ea;
+ border-radius:6px;margin:5px;
+}
+@media(max-width:900px){
+ .sidebar{width:190px}
+ .main{margin-left:190px}
+ .card-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:600px){
+ .sidebar{position:relative;width:100%;height:auto}
+ .main{margin-left:0;padding:15px}
+ .card-grid{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<aside class="sidebar">
+ <div class="logo">TS THARSARV</div>
+ <div class="sublogo">ONE GLOBAL PLATFORM</div>
+ <nav class="menu">
+  <a href="finance.html">Dashboard</a>
+  <a href="finance.html">Finance</a>
+  <a href="#" class="active">Compliance Register</a>
+  <a href="#">Companies</a>
+  <a href="#">Tax Management</a>
+  <a href="#">Documents</a>
+  <a href="#">Reports</a>
+  <a href="#">Settings</a>
+ </nav>
+</aside>
+
+<main class="main">
+ <div class="header">
+  <div>
+   <h1>Global Compliance <span class="gold">Master Register</span></h1>
+   <div class="subtitle">THARSARV ONE | Corporate Compliance Management</div>
+  </div>
+  <button onclick="addCompliance()">+ Add Compliance</button>
+ </div>
+
+ <section class="card-grid">
+  <div class="card">
+   <small>Total Compliance</small>
+   <div class="number" id="total">4</div>
+  </div>
+  <div class="card">
+   <small>Completed</small>
+   <div class="number" id="completed">1</div>
+  </div>
+  <div class="card">
+   <small>Pending</small>
+   <div class="number" id="pending">2</div>
+  </div>
+  <div class="card">
+   <small>Overdue</small>
+   <div class="number" id="overdue">1</div>
+  </div>
+ </section>
+
+ <section class="panel">
+  <h2>Compliance Overview</h2>
+  <p class="subtitle">Monitor statutory filings and important deadlines.</p>
+  <div style="overflow-x:auto">
+  <table>
+   <thead>
+    <tr>
+     <th>Company</th>
+     <th>Country</th>
+     <th>Compliance</th>
+     <th>Due Date</th>
+     <th>Status</th>
+    </tr>
+   </thead>
+   <tbody id="records">
+    <tr>
+     <td>THARSARV GROUP</td>
+     <td>India</td>
+     <td>GST Filing</td>
+     <td>20-01-2027</td>
+     <td><span class="status pending">Pending</span></td>
+    </tr>
+    <tr>
+     <td>THARSARV GROUP</td>
+     <td>India</td>
+     <td>TDS Return</td>
+     <td>31-01-2027</td>
+     <td><span class="status pending">Pending</span></td>
+    </tr>
+    <tr>
+     <td>THARSARV GROUP</td>
+     <td>India</td>
+     <td>Company Annual Filing</td>
+     <td>15-12-2026</td>
+     <td><span class="status overdue">Overdue</span></td>
+    </tr>
+    <tr>
+     <td>THARSARV GROUP</td>
+     <td>India</td>
+     <td>Accounting Review</td>
+     <td>01-01-2027</td>
+     <td><span class="status completed">Completed</span></td>
+    </tr>
+   </tbody>
+  </table>
+  </div>
+ </section>
+
+ <section class="panel">
+  <h2>Add New Compliance</h2>
+  <input id="company" placeholder="Company Name">
+  <select id="country">
+   <option>India</option>
+   <option>USA</option>
+   <option>UK</option>
+   <option>Canada</option>
+   <option>Dubai / UAE</option>
+   <option>Singapore</option>
+  </select>
+  <input id="task" placeholder="Compliance Name">
+  <input id="date" type="date">
+  <button onclick="saveCompliance()">Save Record</button>
+ </section>
+
+ <section class="panel">
+  <h2>Global Expansion</h2>
+  <p>Designed for future compliance operations across:</p>
+  <strong>India · USA · UK · Canada · UAE · Singapore</strong>
+  <p class="subtitle">Country-specific laws, filing rules and regulatory calendars must be configured and verified before operational use.</p>
+ </section>
+
+ <footer class="subtitle">
+  © 2027 THARSARV ONE | Global Business Management Platform
+ </footer>
+</main>
+
+<script>
+function updateCounts(){
+ const rows=[...document.querySelectorAll("#records tr")];
+ document.getElementById("total").textContent=rows.length;
+ ["completed","pending","overdue"].forEach(s=>{
+  document.getElementById(s).textContent=
+   rows.filter(r=>r.cells[4].textContent.trim().toLowerCase()===s).length;
+ });
+}
+function saveCompliance(){
+ const company=document.getElementById("company").value;
+ const country=document.getElementById("country").value;
+ const task=document.getElementById("task").value;
+ const date=document.getElementById("date").value;
+ if(!company||!task||!date){
+  alert("Please fill all fields");return;
+ }
+ const tr=document.createElement("tr");
+ [company,country,task,date].forEach(v=>{
+  const td=document.createElement("td");
+  td.textContent=v;
+  tr.appendChild(td);
+ });
+ const td=document.createElement("td");
+ td.innerHTML='<span class="status pending">Pending</span>';
+ tr.appendChild(td);
+ document.getElementById("records").appendChild(tr);
+ updateCounts();
+ document.getElementById("company").value="";
+ document.getElementById("task").value="";
+ document.getElementById("date").value="";
+ alert("Compliance record added");
+}
+function addCompliance(){
+ document.getElementById("company").focus();
+}
+updateCounts();
+</script>
+</body>
+</html>
